@@ -8,8 +8,8 @@ AutoHotkey itself is not stored in this repo. The installer downloads the portab
 
 | Hotkey | What it does |
 |---|---|
-| Alt + Copilot key | Opens Claude Code in Windows Terminal |
-| Win + Alt + C | Opens Claude Code in Windows Terminal (for keyboards without a Copilot key) |
+| Alt + Copilot key | Opens the Claude desktop app |
+| Win + Alt + C | Opens the Claude desktop app (for keyboards without a Copilot key) |
 | Ctrl + Alt + R | Reloads all scripts |
 
 ## Setup
@@ -43,13 +43,15 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -InstallDir "<your folder
 
 ## Personal settings
 
-Copy `config.local.example.ahk` to `config.local.ahk` and set your own values there. For example, the folder where Claude Code opens:
+Copy `config.local.example.ahk` to `config.local.ahk` and set your own values there. For example, the Start menu app ID of the Claude app:
 
 ```autohotkey
-global ClaudeWorkDir := EnvGet("USERPROFILE") "\Code"
+global ClaudeAppId := "Claude_pzs8sxrjxfjjc!Claude"
 ```
 
-`config.local.ahk` is git-ignored, so your personal paths never get committed. The installer creates it for you if it is missing.
+To find the app ID, run `Get-StartApps | Where-Object Name -like '*Claude*'` in PowerShell.
+
+`config.local.ahk` is git-ignored, so your personal settings never get committed. The installer creates it for you if it is missing.
 
 ## Adding a feature
 
@@ -69,8 +71,7 @@ Hotkeys do not fire while a window running as Administrator is focused. This is 
 ## Requirements
 
 - Windows 10 or 11
-- Windows Terminal (optional, PowerShell is used if it is missing)
-- Claude Code CLI on PATH (the `claude` command)
+- Claude desktop app
 
 ## License
 
