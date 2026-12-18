@@ -1,18 +1,17 @@
-; Opens Claude Code in Windows Terminal.
+; Opens the Claude desktop app.
 ; Alt + Copilot key  (Copilot key sends LWin + LShift + F23)
-!<+<#F23::OpenClaudeCode()
+!<+<#F23::OpenClaudeApp()
 ; Win + Alt + C  (for laptops without a Copilot key)
-#!c::OpenClaudeCode()
+#!c::OpenClaudeApp()
 
-; Returns the start folder, or the home folder if it does not exist
-GetClaudeWorkDir() {
-    return DirExist(ClaudeWorkDir) ? ClaudeWorkDir : EnvGet("USERPROFILE")
+; Returns the Start menu launch path for the Claude app
+GetClaudeAppTarget() {
+    return "shell:AppsFolder\" ClaudeAppId
 }
 
-; Opens Claude Code in Windows Terminal, falls back to plain PowerShell
-OpenClaudeCode() {
-    workDir := GetClaudeWorkDir()
-    try Run('wt.exe -d "' workDir '" powershell.exe -NoExit -Command claude')
+; Opens the Claude app, shows a tip if it is not installed
+OpenClaudeApp() {
+    try Run(GetClaudeAppTarget())
     catch
-        Run('powershell.exe -NoExit -Command claude', workDir)
+        TrayTip("Claude app not found. Check ClaudeAppId in config.", "AHK Scripts")
 }
