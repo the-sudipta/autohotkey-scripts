@@ -1,0 +1,4 @@
+config.local.ahk
+*.zip
+*.exe
+*.log
